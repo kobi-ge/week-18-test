@@ -15,7 +15,7 @@ def get_alerts():
         key = "/analytics/alerts-by-border-and-priority"
         result = redis_cache_layer(key, r)
         if result:
-            return result
+            return json.dumps(result)
         result = get_border_priority_alerts()
         r.insert(key, result)
         return result
@@ -28,7 +28,7 @@ def urgent_zones():
         key = "/analytics/top-urgent-zones"
         result = redis_cache_layer(key, r)
         if result:
-            return result
+            return json.dumps(result)
         result = get_top_urgent_zones()
         r.insert(key, result)
         return result
