@@ -15,4 +15,34 @@
         REDIS_HOST: redis
         REDIS_PORT: 6379
       depends_on:
-      - redis
+      - redisservices:
+  mongo:
+    image: mongo:latest
+    restart: always
+    ports:
+      - 27017:27017
+    volumes:
+      - mongovolume:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: kodi
+      MONGO_INITDB_ROOT_PASSWORD: word
+    healthcheck:
+      test: [ "CMD", "mongosh", "--eval", "db.adminCommand('ping').ok" ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  consumer:
+    build: /consumer
+    environment:
+      HOST: mongo
+      PORT: 27017
+      USER: kodi
+      PASSWORD: word
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      PYTHONUNBUFFERED: 1
+      
+volumes:
+  mongovolume:
