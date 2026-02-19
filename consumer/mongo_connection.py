@@ -40,4 +40,5 @@ class MongoService:
             raise e
         
 client = MongoService()
+client.connect()
 collection = client.create_collection()

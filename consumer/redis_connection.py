@@ -16,10 +16,12 @@ class ConnectRedis:
         self.r = redis.Redis(host=host, port=port, db=0, decode_responses=True)
         return self.r
     
-    def get_element(self, key, value):
+    def get_element(self, key):
         try:
             element = self.r.rpop(key)
-            return json.loads(element)
+            if element:
+                return json.loads(element)
+            return None
         except RedisError as e:
             print("error inserting to redis")
             raise e

@@ -10,6 +10,9 @@ def main():
             element = r.get_element("URGENT")
             if not element:
                 element = r.get_element("NORMAL")
+            if not element:
+                print("finished recieving every element from redis")
+                return 
             element = add_insertion_time(element)
             client.insert(element)
         except Exception as e:
