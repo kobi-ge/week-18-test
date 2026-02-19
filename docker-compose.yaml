@@ -16,5 +16,16 @@ services:
       retries: 3
       start_period: 30s
 
+  consumer:
+    build: /consumer
+    environment:
+      HOST: mongo
+      PORT: 27017
+      USER: kodi
+      PASSWORD: word
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      PYTHONUNBUFFERED: 1
+      
 volumes:
   mongovolume:
