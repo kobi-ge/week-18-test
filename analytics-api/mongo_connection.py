@@ -32,7 +32,7 @@ class MongoService:
     
     def get_data(self, query):
         try:
-            result = self.collection.find(query, {"_id": 0}).to_list()
+            result = self.collection.aggregate(query).to_list()
             if result:
                 print("results found from mongo")
                 return result

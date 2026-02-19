@@ -1,7 +1,7 @@
 from mongo_connection import *
 
 def get_border_priority_alerts():
-    query = {}
+    query = [{"$match": {"priority": "URGENT"}},{"$group": {"_id": "$border", "totalurgent": {"$sum": 1}}}]
     return client.get_data(query)
 
 def get_top_urgent_zones():

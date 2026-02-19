@@ -8,6 +8,7 @@ from dal import *
 
 router = APIRouter()
 
+
 @router.get("/analytics/alerts-by-border-and-priority")
 def get_alerts():
     try:
