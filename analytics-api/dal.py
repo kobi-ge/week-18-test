@@ -5,7 +5,7 @@ def get_border_priority_alerts():
     return client.get_data(query)
 
 def get_top_urgent_zones():
-    query = {}
+    query = [{"$match": {"priority": "URGENT"}},{"$group": {"_id": "$border", "totalurgent": {"$sum": 1}}}, {"$sort": {"totalurgent": -1}} ]
     return client.get_data(query)
 
 def get_distance_distribution():
